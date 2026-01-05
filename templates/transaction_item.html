@@ -1,0 +1,20 @@
+<div class="transaction-item {{ transaction.type }}" id="tx-{{ transaction.id }}">
+  <div class="tx-info">
+    <div class="tx-title-wrapper">
+        <span class="tx-dot"></span>
+        <strong>{{ transaction.title }}</strong>
+    </div>
+    <small class="tx-date">{{ transaction.date.strftime('%d %b, %Y') if transaction.date else 'Today' }}</small>
+  </div>
+
+  <div class="tx-amount-group">
+    <span class="amount-value">
+        {{ "+" if transaction.type == 'income' else "-" }}₦{{ "{:,.2f}".format(transaction.amount) }}
+    </span>
+    <button class="delete-btn" onclick="deleteTransaction('{{ transaction.id }}')" title="Delete">
+        <i class="fas fa-trash"></i> ✖
+    </button>
+  </div>
+</div>
+
+{% endblock %}  

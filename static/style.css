@@ -1,0 +1,215 @@
+/* ---------- AUTH BACKGROUND ---------- */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #9fcf73, #764ba2);
+  padding: 20px;
+}
+
+/* ---------- CARD ---------- */
+.auth-card {
+  background: #c98b8b;
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+  text-align: center;
+  animation-duration: 0.8s;
+  animation-fill-mode: both;
+}
+
+.auth-card h2 {
+  margin-bottom: 5px;
+  color: #f02f2f;
+}
+
+.subtitle {
+  color: #f81f1f;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* ---------- INPUTS ---------- */
+.input-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  font-size: 13px;
+  color: #444;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #f80b0b;
+  outline: none;
+  transition: 0.5s;
+}
+
+.input-group input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102,126,234,0.2);
+}
+
+/* ---------- BUTTON ---------- */
+.btn-primary {
+  width: 40%;
+  padding: 12px;
+  background: #667eea;
+  border: none;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #c9f30d;
+  transform: translateY(-2px);
+}
+
+/* ---------- SWITCH LINK ---------- */
+.switch {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.switch a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.switch a:hover {
+  text-decoration:underline;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.slide-in {
+  animation-name: slideIn;
+}
+
+.pop-in {
+  animation-name: popIn;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 25px;
+  }
+}
+.dashboard {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logout-btn {
+  color: crimson;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.stat {
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+}
+
+.income { background: #38a169; }
+.expense { background: #e53e3e; }
+.balance { background: #3182ce; }
+
+/* CHART */
+.chart-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* FORM */
+.form-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.form-card input, select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+}
+
+/* TRANSACTIONS */
+.transactions {
+  margin-top: 25px;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  background: #f7f7f7;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.transaction.income { border-left: 5px solid #38a169; }
+.transaction.expense { border-left: 5px solid #e53e3e; }
+
+.transaction button {
+  background: none;
+  border: none;
+  color: crimson;
+  cursor: pointer;
+}

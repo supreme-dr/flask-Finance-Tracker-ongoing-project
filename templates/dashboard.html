@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Finance Tracker{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <h2>Welcome, {{ current_user.username }} 👋</h2>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat income">
+      <h4>Total Income</h4>
+      <p>₦{{ total_income }}</p>
+    </div>
+    <div class="stat expense">
+      <h4>Total Expense</h4>
+      <p>₦{{ total_expense }}</p>
+    </div>
+    <div class="stat balance">
+      <h4>Balance</h4>
+      <p>₦{{ balance }}</p>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-card">
+    <canvas id="financeChart"></canvas>
+  </div>
+
+  <!-- ADD TRANSACTION -->
+  <div class="form-card">
+    <h3>Add Transaction</h3>
+    <form id="transactionForm" method="POST" action="{{ url_for('add_transaction') }}">
+      {{ form.hidden_tag() }}
+      {{ form.title }}
+      {{ form.amount }}
+      {{ form.type }}
+      <button type="submit">Add</button>
+    </form>
+  </div>
+
+  <!-- TRANSACTIONS -->
+  <div class="transactions">
+    <h3>Recent Transactions</h3>
+    <div id="transactionList">
+      {% for transaction in transactions %}
+        {% include "transaction_item.html" %}
+      {% else %}
+        <p>No transactions yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- PASS DATA TO JS -->
+<script>
+  window.financeData = {
+    income: {{ total_income | tojson }},
+    expense: {{ total_expense | tojson }}
+  };
+</script>
+
+<!-- chartjs -->
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Your Chart Script -->
+<script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+{% endblock %}
